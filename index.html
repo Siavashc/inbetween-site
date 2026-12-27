@@ -1,4 +1,6 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Inbetween</title>
 <meta name="description" content="Ten Claude Code skills that finish an animation: storyboard, scene build, Remotion render, captions, beat sync, a review pass, export presets, asset prep, title cards and project config. €99, 14-day refund.">
 <meta property="og:type" content="product">
@@ -1560,24 +1562,43 @@ footer a:hover { color: var(--accent); }
   function loadFrames() {
     if (seqStarted) return;
     seqStarted = true;
-    for (var i = 0; i < NFRAMES; i++) {
-      (function (idx) {
-        var im = new Image();
-        im.decoding = 'async';
-        im.onload = function () {
-          ready[idx] = true;
-          readyCount++;
-          if (seqLoadEl) seqLoadEl.style.width = (readyCount / NFRAMES * 100) + '%';
-          if (idx === 0) {
-            seqSized = false;
-            if (typeof drawDemo === 'function') { drawDemo(); }
-          }
-        };
-        im.onerror = function () { ready[idx] = true; readyCount++; };
-        im.src = 'frames/f' + pad3(idx + 1) + '.jpg';
-        imgs[idx] = im;
-      })(i);
+    var next = 0, active = 0, MAX = 6;
+
+    function mark(idx) {
+      if (ready[idx]) return;
+      ready[idx] = true;
+      readyCount++;
+      if (seqLoadEl) seqLoadEl.style.width = (readyCount / NFRAMES * 100) + '%';
+      if (idx === 0) {
+        seqSized = false;
+        if (typeof drawDemo === 'function') { drawDemo(); }
+      }
     }
+
+    function start(idx, attempt) {
+      attempt = attempt || 0;
+      active++;
+      var im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { active--; mark(idx); pump(); };
+      im.onerror = function () {
+        active--;
+        if (attempt < 2) {
+          setTimeout(function () { start(idx, attempt + 1); }, 500 * (attempt + 1));
+        } else {
+          mark(idx);
+          pump();
+        }
+      };
+      im.src = 'frames/f' + pad3(idx + 1) + '.jpg' + (attempt ? '?retry=' + attempt : '');
+      imgs[idx] = im;
+    }
+
+    function pump() {
+      while (active < MAX && next < NFRAMES) { start(next++); }
+    }
+
+    pump();
   }
 
   function sizeSeq() {
