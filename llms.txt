@@ -32,6 +32,7 @@
 - Caption safe zones: https://getmotionkit.web.app/articles/caption-safe-zones
 - Frame-count bug: https://getmotionkit.web.app/articles/frame-count-bug
 - Motion review: https://getmotionkit.web.app/articles/motion-review
+- Remotion Agent Skills compared: https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit
 - Privacy: https://getmotionkit.web.app/privacy
 - Terms: https://getmotionkit.web.app/terms
 - Free storyboard skill: https://github.com/Siavashc/inbetween-storyboard

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Claude Code storyboard skill — MotionKit</title>
+<meta name="description" content="Install the free storyboard skill for Claude Code: a brief becomes a shot list with exact timings, caption limits and a voice budget, validated before you render.">
+<link rel="canonical" href="https://getmotionkit.web.app/free">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/free">
+<meta property="og:title" content="Free Claude Code storyboard skill">
+<meta property="og:description" content="Brief to timed shot list, validated. Free, no email required.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "WebPage", "@id": "https://getmotionkit.web.app/free#page", "url": "https://getmotionkit.web.app/free", "name": "Free Claude Code storyboard skill", "isPartOf": {"@id": "https://getmotionkit.web.app/#site"}},
+    {"@type": "HowTo", "name": "Install the free storyboard skill for Claude Code",
+     "totalTime": "PT3M",
+     "tool": [{"@type": "HowToTool", "name": "Claude Code"}, {"@type": "HowToTool", "name": "Git or a browser"}],
+     "step": [
+       {"@type": "HowToStep", "name": "Get the files", "text": "Clone https://github.com/Siavashc/inbetween-storyboard or download it as a zip."},
+       {"@type": "HowToStep", "name": "Copy the skill folder", "text": "Copy skills/storyboard into ~/.claude/skills/ (Windows: %USERPROFILE%\\.claude\\skills\\)."},
+       {"@type": "HowToStep", "name": "Restart Claude Code", "text": "Restart Claude Code so it indexes the new skill."},
+       {"@type": "HowToStep", "name": "Ask for a storyboard", "text": "Ask for a storyboard for a 20 second vertical reel and answer the three questions."},
+       {"@type": "HowToStep", "name": "Validate the board", "text": "Run python scripts/validate_storyboard.py storyboard.json and fix every error."}
+     ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="articles/index.html">Articles</a><a href="index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">GitHub</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Free skill</span><span>No email</span><span>MIT-style licence</span></p>
+  <h1>The storyboard skill, free</h1>
+  <p class="standfirst">A Claude Code skill that turns a brief into a shot list with exact timings, caption limits and a voice budget — then refuses the board if it would fail on a phone.</p>
+
+  <div class="tldr"><p><strong>What you get:</strong> one skill folder, a validator, a shot-grammar reference and an example board. No account, no email, no upsell wall. The source is on GitHub.</p></div>
+
+  <h2>Install in three minutes</h2>
+  <ol>
+    <li>Get the files: <a href="https://github.com/Siavashc/inbetween-storyboard">github.com/Siavashc/inbetween-storyboard</a> → Code → Download ZIP, or <code>git clone</code>.</li>
+    <li>Copy <code>skills/storyboard</code> into your skills folder:
+      <pre># macOS / Linux
+cp -r inbetween-storyboard/skills/storyboard ~/.claude/skills/
+
+# Windows PowerShell
+Copy-Item -Recurse inbetween-storyboard\skills\storyboard "$env:USERPROFILE\.claude\skills\storyboard"</pre>
+    </li>
+    <li>Restart Claude Code.</li>
+    <li>Ask: "storyboard a 20 second vertical reel about ___". It asks three questions, once.</li>
+    <li>Check the result: <code>python scripts/validate_storyboard.py storyboard.json</code></li>
+  </ol>
+
+  <h2>What it enforces</h2>
+  <table>
+    <tr><th>Rule</th><th>Limit</th></tr>
+    <tr><td>Hook</td><td>first shot ends by 2.0s</td></tr>
+    <tr><td>Shot length</td><td>0.6s to 8.0s</td></tr>
+    <tr><td>Caption line</td><td>42 characters, two lines maximum</td></tr>
+    <tr><td>Caption time</td><td>on screen at least 1.2s</td></tr>
+    <tr><td>Voice</td><td>3.2 words per second</td></tr>
+    <tr><td>Rhythm</td><td>no three identical shot types in a row</td></tr>
+  </table>
+
+  <h2>Why it is free</h2>
+  <p>Because a storyboard is the part people can judge without buying anything. If the validator is useful, the other nine skills — scene graph, Remotion scaffold, captions, beat sync, motion review, export, assets, titles, config — are the paid pack.</p>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> is the ten-skill pack this came from: €99, 14-day refund, delivered by email.</p>
+    <a class="btn" href="index.html#price">See the pack</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="privacy.html">privacy</a> · <a href="terms.html">terms</a></span></div>
+</body>
+</html>

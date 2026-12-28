@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotion Agent Skills vs a checked pipeline: which to use — MotionKit</title>
+<meta name="description" content="An honest comparison: Remotion's official Agent Skills are free and React-first. A checked pipeline adds a storyboard validator, caption limits and a render review. When each wins, and the licence trap nobody mentions.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit">
+<meta property="og:title" content="Remotion Agent Skills vs a checked pipeline">
+<meta property="og:description" content="Free and React-first versus opinionated and validated. When each one wins.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "Remotion Agent Skills compared"}
+    ]},
+    {"@type": "Article", "headline": "Remotion Agent Skills vs a checked pipeline: which to use",
+     "description": "An honest comparison between Remotion's official Agent Skills and a checked animation pipeline.",
+     "datePublished": "2026-12-28", "dateModified": "2026-12-28",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">Free skill</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Comparison</span><span>2026-12-28</span><span>7 min</span></p>
+  <h1>Remotion Agent Skills vs a checked pipeline</h1>
+  <p class="standfirst">Remotion's official skills are free and good at what they do. The question is whether writing the checks yourself is the best use of your afternoon.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> use Remotion Agent Skills when you want Claude to write React video code and you are comfortable judging the result. Use a checked pipeline when the expensive part is the review — timing, captions, dead frames — and you would rather the machine refuse a bad board than render it.</p></div>
+
+  <h2>What Remotion Agent Skills are</h2>
+  <p>A set of skills published by Remotion that teach an agent the Remotion API: compositions, sequences, interpolate, spring, audio. Install is one command against the public repo. They are free, official, and aligned with the engine — if you already know Remotion, they shorten the loop from idea to code.</p>
+  <p>What they are not: a production process. They will happily write a 3.5-second opening shot, a caption that exceeds the reading speed, and a timeline that drifts by four frames. Not because they are bad, but because nobody asked them to check.</p>
+
+  <h2>What a checked pipeline adds</h2>
+  <p>A pipeline is the same engine with opinions and gates in front of it:</p>
+  <ul>
+    <li><strong>A storyboard file</strong> with start and end times, captions and voice, validated before any code exists.</li>
+    <li><strong>Frame maths that cannot drift</strong>, because boundaries are rounded once and a checker compares the composition to the board.</li>
+    <li><strong>Captions with limits</strong> — 42 characters, two lines, 17 characters per second — generated, not eyeballed.</li>
+    <li><strong>A review pass</strong> that measures the render for dead frames, linear easing and static shots.</li>
+  </ul>
+  <p>None of that is magic. It is arithmetic plus refusal, which is exactly what an agent will skip unless a script stops it.</p>
+
+  <h2>When each one wins</h2>
+  <table>
+    <tr><th>Situation</th><th>Better fit</th></tr>
+    <tr><td>You know Remotion and want code fast</td><td>Remotion Agent Skills</td></tr>
+    <tr><td>You will review every frame yourself anyway</td><td>Remotion Agent Skills</td></tr>
+    <tr><td>You need a repeatable process for clients</td><td>Checked pipeline</td></tr>
+    <tr><td>You ship vertical video where captions must survive</td><td>Checked pipeline</td></tr>
+    <tr><td>You want a second opinion on the render</td><td>Checked pipeline</td></tr>
+    <tr><td>You are learning what "timing" means</td><td>Either, then the <a href="three-timings">timing limits</a></td></tr>
+  </table>
+
+  <h2>The licence trap nobody mentions</h2>
+  <p>Remotion is source-available, not open source. Individuals and companies of three people or fewer can use it free; larger companies need a paid licence per seat. That applies to the code an agent writes for you, too.</p>
+  <p>So: if you buy a pack that generates Remotion projects, the Remotion licence still applies to you. A pipeline does not launder it, and any vendor claiming otherwise is selling you a problem. Check your seat count before you ship commercially.</p>
+
+  <h2>What MotionKit is, plainly</h2>
+  <p>Ten skills around this exact position: storyboard with a validator, scene graph, Remotion scaffold with a frame checker, captions with reader limits, beat sync, motion review, platform exports, asset prep, title cards, one config. It is paid, €99, and it is smaller and newer than the official skills — you are buying the opinions and the gates, not a bigger API surface.</p>
+  <p>If that distinction sounds thin, use the free storyboard skill first and decide with the validator in your hands.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Free skills write the code. Nobody checks the output."</p>
+    <ol>
+      <li>Screen-record Claude writing a Remotion scene, then a black frame at the end.</li>
+      <li>Show the two checks: frame total, caption speed.</li>
+      <li>Ask the question: would you rather fix it or be told?</li>
+    </ol>
+    <p><strong>Close:</strong> "Use the free skill. Judge the validator yourself."</p>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> — ten checked skills, €99. The storyboard one is free, and it is the one that argues the case.</p>
+    <a class="btn" href="../free">Get the free skill</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

@@ -74,6 +74,12 @@ ERROR shot 3: Video.tsx duration is 74 frames, storyboard says 75
 INVALID — 1 error(s)</pre>
   <p>The checker reads the storyboard, recomputes every boundary, and compares that against the <code>Series.Sequence</code> durations, the composition's <code>durationInFrames</code>, the fps and the size. If any of them disagree, it refuses.</p>
 
+  <h2 id="between-scenes">A black frame between scenes</h2>
+  <p>When a gap appears between two shots rather than at the end, the cause is usually a <code>Sequence</code> whose duration was computed from one clock and placed on another. Two rules prevent it: every sequence gets its duration from the same fps value as the composition, and no sequence is allowed to start at a frame that another sequence already occupies. If you see black between two shots, print the start and end of every sequence and look for the gap; it is almost always 1–5 frames wide.</p>
+
+  <h2 id="first-frame-blank">The first frame blank, or a flash on load</h2>
+  <p>A blank first frame is not a rounding bug; it is a delay that the render captured. Fonts, images and video that load asynchronously need <code>delayRender()</code> held until they are ready, otherwise the first frames render before the asset exists and the encoder keeps them. The tell is a flash of background on load and a first frame that differs from the second. Hold the render, then release it only when the asset has resolved.</p>
+
   <h2>Two related traps</h2>
   <ul>
     <li><strong>Float fps.</strong> 29.97 is real. Keep fps as a number and round only at the boundary, never the frame count.</li>

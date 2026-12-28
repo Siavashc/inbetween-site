@@ -1,6 +1,22 @@
 User-agent: *
 Allow: /
 
-# Machines are welcome. The plain-text summary is at /llms.txt,
-# the full product text at /llms-full.txt.
+# Answer engines and AI crawlers are welcome.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Plain-text summary for machines: /llms.txt
+# Full product text: /llms-full.txt
 Sitemap: https://getmotionkit.web.app/sitemap.xml

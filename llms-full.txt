@@ -77,6 +77,7 @@ Email and we debug it together. If it cannot be made to run, that is a refund un
 
 - Site: https://getmotionkit.web.app/
 - Articles: https://getmotionkit.web.app/articles
+- Remotion Agent Skills compared: https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit
 - Privacy: https://getmotionkit.web.app/privacy
 - Terms: https://getmotionkit.web.app/terms
 - Free storyboard skill: https://github.com/Siavashc/inbetween-storyboard
