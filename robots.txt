@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Machines are welcome. The plain-text summary is at /llms.txt,
+# the full product text at /llms-full.txt.
+Sitemap: https://getinbetween.web.app/sitemap.xml
