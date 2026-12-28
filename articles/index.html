@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles — MotionKit</title>
+<meta name="description" content="Notes on timing, captions, frame counts and motion review: the parts of animation that decide whether a render looks finished.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles">
+<meta property="og:title" content="Articles — MotionKit">
+<meta property="og:description" content="Timing, captions, frame counts and motion review, explained with the numbers.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "CollectionPage", "@id": "https://getmotionkit.web.app/articles#page", "url": "https://getmotionkit.web.app/articles", "name": "MotionKit articles",
+     "isPartOf": {"@id": "https://getmotionkit.web.app/#site"},
+     "hasPart": [
+       {"@type": "Article", "headline": "The three timings that make an AI animation look finished", "url": "https://getmotionkit.web.app/articles/three-timings", "datePublished": "2026-12-28"},
+       {"@type": "Article", "headline": "Caption safe zones for Reels, Shorts and TikTok", "url": "https://getmotionkit.web.app/articles/caption-safe-zones", "datePublished": "2026-12-28"},
+       {"@type": "Article", "headline": "Why generated Remotion projects render a black last frame", "url": "https://getmotionkit.web.app/articles/frame-count-bug", "datePublished": "2026-12-28"},
+       {"@type": "Article", "headline": "What motion review actually measures", "url": "https://getmotionkit.web.app/articles/motion-review", "datePublished": "2026-12-28"}
+     ]}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">Free skill</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Writing</span><span>Updated 2026-12-28</span></p>
+  <h1>Notes on the part after the interesting part</h1>
+  <p class="standfirst">Four pieces about the numbers that decide whether an animation reads as directed or generated. Each one has reel notes at the end, with a hook and three beats, because I am turning them into videos too.</p>
+
+  <div class="card-list">
+    <a class="card" href="three-timings">
+      <p class="meta"><span>Timing</span><span>6 min</span></p>
+      <h2>The three timings that make an AI animation look finished</h2>
+      <p>Hook by 2.0s, captions at 42 characters, voice at 3.2 words per second — and how to check all three before rendering.</p>
+    </a>
+    <a class="card" href="caption-safe-zones">
+      <p class="meta"><span>Captions</span><span>5 min</span></p>
+      <h2>Caption safe zones for Reels, Shorts and TikTok</h2>
+      <p>The pixels where words survive the platform UI, the reading-speed limits, and the two mistakes that get captions cut.</p>
+    </a>
+    <a class="card" href="frame-count-bug">
+      <p class="meta"><span>Remotion</span><span>5 min</span></p>
+      <h2>Why generated Remotion projects render a black last frame</h2>
+      <p>Seconds to frames is a rounding problem. Round the boundaries, not the durations, then check the total.</p>
+    </a>
+    <a class="card" href="motion-review">
+      <p class="meta"><span>Review</span><span>6 min</span></p>
+      <h2>What motion review actually measures</h2>
+      <p>Dead frames, linear easing and static shots — three measurements you can run on a render, and the taste they cannot replace.</p>
+    </a>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> is the ten-skill pack these notes come from. The storyboard skill is free on GitHub; the pack is €99.</p>
+    <a class="btn" href="../index.html">See the pack</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

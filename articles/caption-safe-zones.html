@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption safe zones for Reels, Shorts and TikTok (2026) — MotionKit</title>
+<meta name="description" content="The exact pixels where captions survive Reels, Shorts and TikTok in 2026: 9:16 safe areas, platform UI, character limits and reading speed, with a checklist.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/caption-safe-zones">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/caption-safe-zones">
+<meta property="og:title" content="Caption safe zones for Reels, Shorts and TikTok (2026)">
+<meta property="og:description" content="The exact pixels where captions survive, and the limits that stop them flashing.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "Caption safe zones"}
+    ]},
+    {"@type": "Article", "headline": "Caption safe zones for Reels, Shorts and TikTok (2026)",
+     "description": "The exact pixels where captions survive, and the limits that stop them flashing.",
+     "datePublished": "2026-12-28", "dateModified": "2026-12-28",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/caption-safe-zones",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">Free skill</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Captions</span><span>2026-12-28</span><span>5 min</span></p>
+  <h1>Caption safe zones for Reels, Shorts and TikTok</h1>
+  <p class="standfirst">Every platform puts its own interface on top of your video. Here is where the words have to live so they survive all three.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> on a 1080×1920 frame, keep every word between y=180 and y=1700. Captions sit above the bottom 220px. 42 characters per line, two lines, 1.2s minimum, 17 characters per second maximum.</p></div>
+
+  <h2>The 9:16 numbers</h2>
+  <table>
+    <tr><th>Zone</th><th>Pixels (1080×1920)</th><th>What lives there</th></tr>
+    <tr><td>Top UI</td><td>0–180</td><td>Header, follower counts, sound label</td></tr>
+    <tr><td>Safe content</td><td>180–1700</td><td>Anything that must be read</td></tr>
+    <tr><td>Bottom UI</td><td>1700–1920</td><td>Caption text, username, buttons, progress bar</td></tr>
+  </table>
+  <p>The platforms do not publish these as promises and they change. They are close enough across Reels, Shorts and TikTok that designing to the strictest of the three is safe, and the strictest is consistently the bottom.</p>
+
+  <h2>Why captions get cut even when they look fine</h2>
+  <p>Two failures account for nearly all of it:</p>
+  <ol>
+    <li><strong>The caption was positioned as a percentage of the frame.</strong> 12% from the bottom on a 1080×1920 frame is 230px — under the progress bar on some devices, over it on others.</li>
+    <li><strong>The caption was sized for desktop.</strong> A 32px line reads at 1920 wide and disappears at phone scale after compression.</li>
+  </ol>
+  <p>Position captions in pixels from the bottom, not percentages, and set the size for the phone: 56–72px on a 1080-wide frame is the useful range.</p>
+
+  <h2>Line length and reading speed</h2>
+  <p>The safe zone tells you where a caption can go. These tell you how much can be there:</p>
+  <ul>
+    <li>42 characters per line, including spaces and punctuation.</li>
+    <li>Two lines maximum. A third line is a paragraph and gets skipped.</li>
+    <li>At least 1.2 seconds on screen.</li>
+    <li>No more than 17 characters per second.</li>
+  </ul>
+  <p>If a line fails the speed test, shorten the words. Stretching the shot is the expensive fix; cutting a word is the free one.</p>
+
+  <h2>The check before you export</h2>
+  <p>Generate the captions from the storyboard, not by hand, then validate them:</p>
+  <pre>python scripts/make_captions.py storyboard.json out/
+# 5 cues from 8 shots, peak 16.9 cps, longest 37 chars
+
+python scripts/check_captions.py out/captions.json
+# OK</pre>
+  <p>If the tool refuses, it prints the cue and the arithmetic. That is faster than watching a render and guessing which line was too fast.</p>
+
+  <h2>What good looks like</h2>
+  <p>One idea per caption, in the viewer's words, held long enough to land. Captions are not subtitles: they are the script, compressed. If the voiceover says it too, cut one of them.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Your caption is under the like button."</p>
+    <ol>
+      <li>Show a real phone screenshot with the UI, overlay the three zones in green and red.</li>
+      <li>Drop the same caption into the red zone, then the safe zone. Nothing else changes.</li>
+      <li>Type a 60-character caption, then the 42-character version. Hold both for 1.2s.</li>
+    </ol>
+    <p><strong>Close:</strong> "42 characters. Two lines. 1.2 seconds. That's the whole rule."</p>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> ships the captions skill: srt, vtt and json cues, trimmed to the shot, checked against these limits before anything renders.</p>
+    <a class="btn" href="../index.html">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

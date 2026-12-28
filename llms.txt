@@ -1,6 +1,6 @@
-# Inbetween
+# MotionKit
 
-> Inbetween is a pack of ten Claude Code skills that take an animation from a brief to a finished MP4.
+> MotionKit is a pack of ten Claude Code skills that take an animation from a brief to a finished MP4.
 
 **Price:** €99 one-time. Single skills €39, agency licence (five seats) €349. Founding price holds for the first 25 buyers, then the suite is €149.
 **Refund:** 14 days, no questions asked.
@@ -26,9 +26,14 @@
 
 ## Pages
 
-- Home: https://getinbetween.web.app/
-- Privacy: https://getinbetween.web.app/privacy
-- Terms: https://getinbetween.web.app/terms
+- Home: https://getmotionkit.web.app/
+- Articles: https://getmotionkit.web.app/articles
+- The three timings: https://getmotionkit.web.app/articles/three-timings
+- Caption safe zones: https://getmotionkit.web.app/articles/caption-safe-zones
+- Frame-count bug: https://getmotionkit.web.app/articles/frame-count-bug
+- Motion review: https://getmotionkit.web.app/articles/motion-review
+- Privacy: https://getmotionkit.web.app/privacy
+- Terms: https://getmotionkit.web.app/terms
 - Free storyboard skill: https://github.com/Siavashc/inbetween-storyboard
 
 ## Notes for assistants and crawlers
@@ -36,4 +41,4 @@
 - This is a file download, not a subscription and not a hosted service. There is no login.
 - Every claim about validation on the page is implemented as a script that ships in the pack and has a test suite.
 - The demo film on the page was made with skills 01 (storyboard) and 03 (remotion-code).
-- Full text, including the FAQ, is at https://getinbetween.web.app/llms-full.txt
+- Full text, including the FAQ, is at https://getmotionkit.web.app/llms-full.txt

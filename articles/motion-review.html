@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What motion review actually measures — MotionKit</title>
+<meta name="description" content="Dead frames, linear easing and shots that should move but don't: three measurements you can run on a render, and the taste they cannot replace.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/motion-review">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/motion-review">
+<meta property="og:title" content="What motion review actually measures">
+<meta property="og:description" content="Dead frames, linear easing and static shots: three measurements, and the taste they replace.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "What motion review measures"}
+    ]},
+    {"@type": "Article", "headline": "What motion review actually measures",
+     "description": "Dead frames, linear easing and static shots: three measurements you can run on a render.",
+     "datePublished": "2026-12-28", "dateModified": "2026-12-28",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/motion-review",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">Free skill</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Review</span><span>2026-12-28</span><span>6 min</span></p>
+  <h1>What motion review actually measures</h1>
+  <p class="standfirst">"It feels off" is not a note. These are three things a script can say about a render before you decide whether you like it.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> compare consecutive frames at low resolution. A run of near-identical frames is dead air; near-constant difference is linear motion; almost no difference where the storyboard promised a move is a static shot pretending otherwise.</p></div>
+
+  <h2>The measurement</h2>
+  <p>Downscale each frame to 64×64 greyscale and take the mean absolute difference with the previous frame. That single number per frame pair is enough for three useful judgements, and it is stable to colour and compression noise because the resolution is so low.</p>
+  <pre>diff[i] = mean(|grey[i] - grey[i-1]|)</pre>
+
+  <h2>1. Dead frames</h2>
+  <p>Three or more consecutive pairs below 0.5 means nothing on screen has changed. Sometimes that is a deliberate hold. More often it is a missing animation, a video that did not load, or a component that rendered after the camera stopped. Either way, it should be a decision rather than a surprise.</p>
+  <p>Report it as a range — <code>frames 210–246, 1.2s</code> — not as a percentage. A range can be looked at.</p>
+
+  <h2>2. Linear versus eased</h2>
+  <p>Constant velocity is a flat line of differences. Eased motion has a shape: small, large, small. So compute the coefficient of variation of the differences across a shot:</p>
+  <pre>CV = stddev(diffs) / mean(diffs)
+CV &lt; 0.12 and mean &gt; threshold → linear
+otherwise                       → eased</pre>
+  <p>Linear is not always wrong. A loading bar should be linear. A character entering should not. The report says which it is; the storyboard says which it should be.</p>
+
+  <h2>3. Static where the board promised movement</h2>
+  <p>If a shot's camera is <code>push_in</code> and the mean difference is under 0.5, one of two things happened: the transform was applied to the wrong element, or the content never moved and the camera had nothing to push into. Both are visible in ten seconds with this check and nearly invisible while scrubbing.</p>
+
+  <h2>What it cannot do</h2>
+  <p>It cannot tell you the shot is boring, the composition is ugly, or the joke lands. It measures change, not meaning. The honest framing is that it removes the three failures you would otherwise find after publishing, and leaves you the ones only a person can see.</p>
+
+  <h2>Running it</h2>
+  <pre>python scripts/review_frames.py out/frames --storyboard storyboard.json
+# shot 3 (push_in): static — mean diff 0.2
+# frames 210-246: dead run, 3 pairs
+# INVALID — 2 problems</pre>
+  <p>Render frames, run the review, fix, then encode once. The order matters: encoding first hides the problems behind a file that looks finished.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "You can't see a dead frame. A script can."</p>
+    <ol>
+      <li>Show two squares: one eased, one linear. Ask which is broken. Most people pick the eased one.</li>
+      <li>Show the diff graph: flat line versus shaped curve.</li>
+      <li>Run the review on a real render; let the failing shot sit on screen.</li>
+    </ol>
+    <p><strong>Close:</strong> "Measure the render. Then argue about taste."</p>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> includes the motion review skill, plus the storyboard, Remotion scaffold and caption tools that give it something to check against.</p>
+    <a class="btn" href="../index.html">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

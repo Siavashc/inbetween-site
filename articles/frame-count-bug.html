@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why generated Remotion projects render a black last frame — MotionKit</title>
+<meta name="description" content="Seconds to frames is a rounding problem, and rounding each shot on its own makes the timeline drift. The fix is cumulative rounding, plus a checker that refuses drift.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/frame-count-bug">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/frame-count-bug">
+<meta property="og:title" content="Why generated Remotion projects render a black last frame">
+<meta property="og:description" content="Seconds to frames is a rounding problem. Round the boundaries, not the durations.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "The frame-count bug"}
+    ]},
+    {"@type": "Article", "headline": "Why generated Remotion projects render a black last frame",
+     "description": "Seconds to frames is a rounding problem, and rounding each shot on its own makes the timeline drift.",
+     "datePublished": "2026-12-28", "dateModified": "2026-12-28",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/frame-count-bug",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../index.html#price">Pack</a><a href="https://github.com/Siavashc/inbetween-storyboard">Free skill</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Remotion</span><span>2026-12-28</span><span>5 min</span></p>
+  <h1>Why generated Remotion projects render a black last frame</h1>
+  <p class="standfirst">It is not the renderer. It is 0.4 frames, lost to rounding once per shot, until the timeline is shorter than the composition.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> convert seconds to frames by rounding the <em>boundaries</em>, then subtract. Rounding each duration and summing them lets drift accumulate, so the sequences end before <code>durationInFrames</code> and the tail renders black.</p></div>
+
+  <h2>The bug, in four numbers</h2>
+  <p>A 20-second film at 30 fps is 600 frames. A storyboard with eight shots hands you durations in seconds. The obvious implementation is wrong:</p>
+  <pre>duration = Math.round((end - start) * fps)   // 2.5s → 75 frames, fine
+                                             // 2.5333s → 76, error +0.01
+
+sum of rounded durations ≠ round(total * fps)</pre>
+  <p>Each shot can be off by up to half a frame. Eight shots is up to four frames — 133 milliseconds at 30 fps. In a <code>&lt;Series&gt;</code>, the sequences simply stop before the composition does, and the remaining frames render as the background. Black last frame, or a last shot that cuts early.</p>
+
+  <h2>The fix: round the boundaries</h2>
+  <pre>startFrame = Math.round(start * fps)
+endFrame   = Math.round(end   * fps)
+duration   = endFrame - startFrame</pre>
+  <p>Because every shot's end is the next shot's start, the rounding errors cancel instead of accumulating. The final <code>endFrame</code> is exactly <code>Math.round(duration_s * fps)</code>, which is the number the composition should use too.</p>
+
+  <h2>Make it checkable</h2>
+  <p>A generator that computes this once is fine until someone edits a shot by hand. So ship a checker with the project, and run it before every render:</p>
+  <pre>python scripts/check_project.py my-film
+# 8 shots, 600 frames @ 30 fps
+# OK
+
+# after someone "fixes" one duration:
+ERROR shot 3: Video.tsx duration is 74 frames, storyboard says 75
+INVALID — 1 error(s)</pre>
+  <p>The checker reads the storyboard, recomputes every boundary, and compares that against the <code>Series.Sequence</code> durations, the composition's <code>durationInFrames</code>, the fps and the size. If any of them disagree, it refuses.</p>
+
+  <h2>Two related traps</h2>
+  <ul>
+    <li><strong>Float fps.</strong> 29.97 is real. Keep fps as a number and round only at the boundary, never the frame count.</li>
+    <li><strong>Nested Sequences.</strong> A <code>Sequence</code> inside a <code>Series.Sequence</code> shifts time twice. Use <code>layout="none"</code> when you only want the frame offset.</li>
+  </ul>
+
+  <h2>Why this matters more with generated code</h2>
+  <p>A human typing timings by hand notices a missing 4 frames because the music is visibly out. A model writing a composition from a storyboard will not. The only defence is arithmetic the model cannot fudge: boundaries rounded once, then a checker that fails loudly.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Your last frame is black because of 0.4 frames."</p>
+    <ol>
+      <li>Show a render ending in black. Hold it.</li>
+      <li>Show the two lines of code: round the duration versus round the boundary.</li>
+      <li>Run the checker on a broken project; let the red ERROR line sit on screen for 1.2s.</li>
+    </ol>
+    <p><strong>Close:</strong> "Round the boundaries. Check the total. Never trust the editor."</p>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> generates the Remotion project from your storyboard with cumulative rounding, and ships the checker that fails on drift.</p>
+    <a class="btn" href="../index.html">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

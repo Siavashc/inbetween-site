@@ -1,6 +1,6 @@
-# Inbetween — full product text
+# MotionKit — full product text
 
-Source: https://getinbetween.web.app/
+Source: https://getmotionkit.web.app/
 Last updated: 2026-12-28
 
 ## What it is
@@ -15,7 +15,7 @@ The product is a downloadable pack of files. No account, no subscription, no hos
 
 - ten skill folders: storyboard, scene-build, remotion-code, captions, beat-sync, motion-review, export, asset-prep, title-cards, project-config
 - one demo project with full source (a 20-second vertical promo) and the rendered film
-- inbetween.config.json, the project config the other skills read
+- motionkit.config.json, the project config the other skills read
 - README with install and first-run steps, and a licence
 
 ## How it is validated, not just described
@@ -75,9 +75,10 @@ Email and we debug it together. If it cannot be made to run, that is a refund un
 
 ## Links
 
-- Site: https://getinbetween.web.app/
-- Privacy: https://getinbetween.web.app/privacy
-- Terms: https://getinbetween.web.app/terms
+- Site: https://getmotionkit.web.app/
+- Articles: https://getmotionkit.web.app/articles
+- Privacy: https://getmotionkit.web.app/privacy
+- Terms: https://getmotionkit.web.app/terms
 - Free storyboard skill: https://github.com/Siavashc/inbetween-storyboard
 - Checkout: https://pay.ypaylink.com/product-link/780/44ee57215a86457113f900d80eec3e62906c5846
 - Contact: abolfazl.alizadeh.ai@gmail.com
