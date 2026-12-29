@@ -199,3 +199,13 @@ th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-tran
 .btn:hover::after { transform: translateX(430%) rotate(18deg); }
 .btn:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active { transform: none; } .btn::after { display: none; } }
+
+/* colour correction: green glass, lighter sticky bar */
+.btn {
+  background-color: rgba(19,120,76,.86);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.28), 0 10px 30px -14px rgba(19,120,76,.55);
+}
+.topbar {
+  background: rgba(248,249,247,.86);
+  border-bottom-color: rgba(13,19,16,.10);
+}
