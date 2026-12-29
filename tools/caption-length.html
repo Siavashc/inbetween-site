@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption length and reading-time checker — MotionKit</title>
+<meta name="description" content="Free caption checker: 42 characters per line, two lines, 17 characters per second. Paste a caption and see where it breaks on Reels, Shorts and TikTok, with an embeddable version.">
+<link rel="canonical" href="https://getmotionkit.web.app/tools/caption-length">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/tools/caption-length">
+<meta property="og:title" content="Caption length and reading-time checker">
+<meta property="og:description" content="Paste a caption, see where it breaks: line length, line count, on-screen time and reading speed.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../articles/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "WebApplication", "name": "Caption length and reading-time checker", "url": "https://getmotionkit.web.app/tools/caption-length",
+     "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": true,
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"}}
+  ]
+}
+</script>
+<style>
+  .tool { border: 1px solid var(--rule); padding: 18px; margin: 22px 0; background: var(--paper-2); }
+  textarea#cap { width: 100%; min-height: 92px; font: 17px/1.5 var(--sans); padding: 12px; border: 1px solid var(--rule-strong); background: #fff; color: var(--ink); resize: vertical; }
+  .readout { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+  .readout div { border: 1px solid var(--rule); background: #fff; padding: 10px 12px; }
+  .readout b { display: block; font-family: var(--mono); font-size: 20px; color: var(--ink); }
+  .readout span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .verdict { margin-top: 14px; font: 600 15px/1.5 var(--sans); }
+  .bad { color: #A6342B; }
+  .good { color: #1B6B4A; }
+  ul.rules li { margin: .25em 0; }
+  .frames { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+  .frame { position: relative; border: 1px solid var(--rule-strong); background: #0B1512; overflow: hidden; }
+  .frame.nine { aspect-ratio: 9/16; } .frame.sixteen { aspect-ratio: 16/9; } .frame.one { aspect-ratio: 1/1; }
+  .safe { position: absolute; left: 6%; right: 6%; top: 12%; bottom: 20%; border: 1px dashed rgba(79,163,123,.8); }
+  .cap-preview { position: absolute; left: 8%; right: 8%; bottom: 12%; color: #F2F5F1; font: 600 11px/1.25 var(--sans); text-align: center; word-break: break-word; }
+  .flabel { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 6px; }
+  @media (max-width: 560px) { .readout { grid-template-columns: repeat(2, 1fr); } .frames { grid-template-columns: 1fr; } }
+</style>
+<script defer src="/a/script.js" data-website-id="fa937c24-87c5-46fe-9d82-177a5a9f1a63" data-host-url="https://cloud.umami.is" data-domains="getmotionkit.web.app"></script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="../articles/index.html">Articles</a><a href="../free.html">Free skill</a><a href="../index.html#price">Pack</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Free tool</span><span>Updated 2026-12-29</span><span>No signup</span></p>
+  <h1>Caption length and reading-time checker</h1>
+  <p class="standfirst">Paste the line you want on screen. It tells you whether a viewer can read it before the shot cuts, on a phone, above the platform interface.</p>
+
+  <div class="tool">
+    <label for="cap" class="meta">Your caption</label>
+    <textarea id="cap" data-umami-event="tool_input">Every film starts here</textarea>
+    <div class="readout">
+      <div><b id="chars">0</b><span>characters</span></div>
+      <div><b id="longest">0</b><span>longest line</span></div>
+      <div><b id="cps">0.0</b><span>needed chars / sec</span></div>
+      <div><b id="need">0.0s</b><span>minimum on screen</span></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <ul class="rules" id="rules"></ul>
+    <div class="frames">
+      <div><div class="frame nine"><div class="safe"></div><div class="cap-preview" data-preview></div></div><div class="flabel">9:16 reels · shorts · tiktok</div></div>
+      <div><div class="frame sixteen"><div class="safe"></div><div class="cap-preview" data-preview></div></div><div class="flabel">16:9 youtube</div></div>
+      <div><div class="frame one"><div class="safe"></div><div class="cap-preview" data-preview></div></div><div class="flabel">1:1 feed</div></div>
+    </div>
+  </div>
+
+  <h2>The four numbers this checks</h2>
+  <ul class="rules" style="color:var(--ink-2)">
+    <li><strong>42 characters per line.</strong> Past that, a 64px caption starts wrapping where you did not plan.</li>
+    <li><strong>Two lines maximum.</strong> A third line is a paragraph and gets skipped.</li>
+    <li><strong>17 characters per second.</strong> The reading speed at which a glance still works.</li>
+    <li><strong>1.2 seconds on screen.</strong> Below that the eye cannot land, whatever the character count.</li>
+  </ul>
+  <p>Minimum screen time is characters divided by 17. A 25-character caption needs 1.5 seconds; a 45-character one needs 2.6, which is longer than most cuts and the reason long captions feel like they flash.</p>
+
+  <h2>Where captions actually get cut</h2>
+  <p>On a 1080×1920 frame, the top 180 pixels belong to the platform header and the bottom 220 to the caption, username and progress bar. Keep every word between them. Positioning a caption as a percentage from the bottom fails because the interface is measured in pixels, not percentages, and the platforms change it without notice.</p>
+
+  <h2>Embed this on your own site</h2>
+  <p>Copy the snippet into a post about caption length. The tool runs entirely in the browser and sends nothing anywhere.</p>
+  <textarea id="embed" readonly style="width:100%;min-height:64px;font:12px/1.5 var(--mono);padding:10px;border:1px solid var(--rule-strong);background:#fff">&lt;iframe src="https://getmotionkit.web.app/tools/caption-length?embed=1" style="width:100%;height:520px;border:0" title="Caption length checker"&gt;&lt;/iframe&gt;</textarea>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> ships this check as a script: the captions skill writes srt, vtt and json cues, trims them to the shot and refuses anything above 17 characters per second before you render.</p>
+    <a class="btn" href="../index.html#price">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+<script>
+(function () {
+  var CAP_LINE = 42, CAP_LINES = 2, CPS = 17, MIN_SECONDS = 1.2;
+  var ta = document.getElementById('cap');
+  var out = {
+    chars: document.getElementById('chars'),
+    longest: document.getElementById('longest'),
+    cps: document.getElementById('cps'),
+    need: document.getElementById('need'),
+    verdict: document.getElementById('verdict'),
+    rules: document.getElementById('rules')
+  };
+  var previews = document.querySelectorAll('[data-preview]');
+  var embed = document.getElementById('embed');
+  var isEmbed = /[?&]embed=1/.test(location.search);
+  if (isEmbed) {
+    var bar = document.querySelector('.topbar'); if (bar) bar.style.display = 'none';
+    var f = document.querySelector('.footer'); if (f) f.style.display = 'none';
+  }
+
+  function measure() {
+    var text = ta.value || '';
+    var lines = text.split('\n').filter(function (l) { return l.length > 0; });
+    var longest = lines.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    var chars = text.replace(/\n/g, '').length;
+    var needSeconds = chars / CPS;
+    var neededCps = chars / MIN_SECONDS;
+
+    out.chars.textContent = chars;
+    out.longest.textContent = longest;
+    out.cps.textContent = neededCps.toFixed(1);
+    out.need.textContent = needSeconds.toFixed(1) + 's';
+
+    var checks = [
+      ['Line length', longest <= CAP_LINE, longest + ' / ' + CAP_LINE + ' characters'],
+      ['Line count', lines.length <= CAP_LINES, lines.length + ' / ' + CAP_LINES + ' lines'],
+      ['Reading speed', neededCps <= CPS || chars === 0, neededCps.toFixed(1) + ' / ' + CPS + ' chars per second at the 1.2s floor'],
+      ['Minimum time', needSeconds >= MIN_SECONDS || chars === 0, needSeconds.toFixed(1) + 's / ' + MIN_SECONDS + 's']
+    ];
+    out.rules.innerHTML = checks.map(function (c) {
+      return '<li class="' + (c[1] ? 'good' : 'bad') + '">' + (c[1] ? '✓ ' : '✗ ') + c[0] + ' — ' + c[2] + '</li>';
+    }).join('');
+
+    var failing = checks.filter(function (c) { return !c[1]; });
+    out.verdict.textContent = failing.length
+      ? 'This caption fails ' + failing.length + ' rule' + (failing.length > 1 ? 's' : '') + '. Cut words, not frames.'
+      : 'Readable at a glance. ' + needSeconds.toFixed(1) + 's on screen clears the limit.';
+    out.verdict.className = 'verdict ' + (failing.length ? 'bad' : 'good');
+
+    previews.forEach(function (p) { p.textContent = text; });
+    if (embed) embed.value = '<iframe src="https://getmotionkit.web.app/tools/caption-length?embed=1" style="width:100%;height:520px;border:0" title="Caption length checker"></iframe>';
+  }
+
+  ta.addEventListener('input', measure);
+  measure();
+  if (isEmbed && window.umami) window.umami.track('tool_embed_view');
+  if (window.umami) window.umami.track('tool_view');
+})();
+</script>
+</body>
+</html>
