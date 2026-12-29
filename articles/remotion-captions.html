@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotion captions, word by word (and why they drift) — MotionKit</title>
+<meta name="description" content="Word-by-word captions in Remotion: how to get the timings, where drift comes from, the 42-character and 17-chars-per-second limits, and the one assertion that catches retiming bugs before a render.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/remotion-captions">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/remotion-captions">
+<meta property="og:title" content="Remotion captions, word by word (and why they drift)">
+<meta property="og:description" content="Getting word timings, preventing drift, and the four limits that keep captions readable.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "Remotion captions"}
+    ]},
+    {"@type": "Article", "headline": "Remotion captions, word by word (and why they drift)",
+     "description": "Word-level caption timing in Remotion, the causes of drift, and the limits that keep captions readable.",
+     "datePublished": "2026-12-29", "dateModified": "2026-12-29",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/remotion-captions",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../tools/caption-length.html">Caption checker</a><a href="../index.html#price">Pack</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Captions</span><span>2026-12-29</span><span>7 min</span></p>
+  <h1>Remotion captions, word by word (and why they drift)</h1>
+  <p class="standfirst">Word-level captions are one of the few things in code-made video where the hard part is not the animation. It is the arithmetic between a transcript, a cut, and a frame rate.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> get word timings from the audio, not from character counts; keep every cue inside its shot; and assert that the last word of a cue ends before the next sequence starts. That single assertion catches most drift.</p></div>
+
+  <h2>Where the timings come from</h2>
+  <p>Two honest options. If the voice is synthetic, the TTS engine already knows the boundaries: <code>edge-tts</code> emits word-boundary events, so you get text and times in one pass with no alignment step. If the voice is recorded, run a local Whisper model with word timestamps — <code>faster-whisper</code> with <code>word_timestamps=True</code>, or <code>whisper.cpp</code> with <code>--split-on-word</code>.</p>
+  <pre># synthetic voice: boundaries come for free
+edge-tts --text script.txt --write-media vo.mp3 --write-subtitles vo.srt</pre>
+  <p>Never estimate word times by dividing duration by character count. It is right on average and wrong on every pause, and a caption that is right on average feels wrong throughout.</p>
+
+  <h2>The four limits that keep it readable</h2>
+  <table>
+    <tr><th>Limit</th><th>Number</th><th>Failure it prevents</th></tr>
+    <tr><td>Characters per line</td><td>42</td><td>Unplanned wrapping at 64px</td></tr>
+    <tr><td>Lines</td><td>2</td><td>A paragraph instead of a caption</td></tr>
+    <tr><td>Reading speed</td><td>17 chars/sec</td><td>The line flashing past</td></tr>
+    <tr><td>Minimum on screen</td><td>1.2s</td><td>The eye never landing</td></tr>
+  </table>
+  <p>The <a href="../tools/caption-length.html">caption checker</a> runs all four in the browser if you want to test a specific line.</p>
+
+  <h2>Why captions drift</h2>
+  <p>Three causes, in order of frequency:</p>
+  <ol>
+    <li><strong>Retimed scene, unretimed cue.</strong> Someone changes a shot from 3.0 to 3.6 seconds and the caption still ends where it used to, so it lags by 0.6.</li>
+    <li><strong>Rounding durations rather than boundaries.</strong> Summed per-shot rounding is short by a few frames, and everything after the first shot is early by that much.</li>
+    <li><strong>Nested sequences shifting the clock twice.</strong> A <code>Sequence</code> inside a <code>Series.Sequence</code> offsets time twice unless it is marked <code>layout="none"</code>.</li>
+  </ol>
+  <p>The assertion that catches all three is one line over your storyboard data: for every caption, <em>cue end &lt;= shot end</em> and <em>cue start &gt;= shot start</em>. Fail loudly, before any render.</p>
+
+  <h2>Burning them in</h2>
+  <p>Two ways, and the choice is about who owns the look. Rendering captions as React components gives you per-word highlighting and exact type control, and it stays in the same coordinate system as the composition. Writing an <code>.srt</code> and burning it with ffmpeg gives you a file your client can edit and a render that never disagrees with the subtitle track.</p>
+  <p>For Reels and Shorts, do both: components on screen, sidecar file delivered. The sidecar is also what makes the video searchable on platforms that index captions.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Your captions aren't late. Your scene got longer."</p>
+    <ol>
+      <li>Show a caption landing late, then the shot duration that changed.</li>
+      <li>Show the one-line assertion failing with the shot id.</li>
+      <li>Show the fixed render where the last word lands before the cut.</li>
+    </ol>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> ships the captions skill: srt, vtt and json cues trimmed to the shot, refusing anything above 17 characters per second before you render.</p>
+    <a class="btn" href="../index.html#price">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

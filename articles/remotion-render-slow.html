@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotion render slow: the five things that cost minutes — MotionKit</title>
+<meta name="description" content="Remotion renders that take hours usually share five causes: concurrency, a leaked browser page, huge source video, headless fonts, and rendering what you could composite. Each one with the fix and a way to measure it.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/remotion-render-slow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/remotion-render-slow">
+<meta property="og:title" content="Remotion render slow: the five things that cost minutes">
+<meta property="og:description" content="Five causes, five fixes, and how to measure which one you have.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "Remotion render slow"}
+    ]},
+    {"@type": "Article", "headline": "Remotion render slow: the five things that cost minutes",
+     "description": "Five causes of slow Remotion renders, with the fix and the measurement for each.",
+     "datePublished": "2026-12-29", "dateModified": "2026-12-29",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/remotion-render-slow",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../tools/caption-length.html">Caption checker</a><a href="../index.html#price">Pack</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Performance</span><span>2026-12-29</span><span>6 min</span></p>
+  <h1>Remotion render slow: the five things that cost minutes</h1>
+  <p class="standfirst">A 20-second film should not take an hour. When it does, it is almost always one of five things, and each has a measurement before it has a fix.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> render a five-second slice with <code>--frames=0-149</code> and watch the per-frame time. If frame one is slow, it is setup. If it starts fast and decays, it is a leak. If it is uniformly slow, it is the frame itself.</p></div>
+
+  <h2>1. The frame is expensive</h2>
+  <p>Rendering a 4K video into a 1080p frame means decoding 4K sixty times a second. The fix is not a faster renderer; it is smaller inputs. Pre-scale source footage to the largest size you actually display, strip audio you do not use, and prefer <code>&lt;OffthreadVideo&gt;</code> to <code>&lt;Video&gt;</code> so decoding happens off the browser's main thread.</p>
+  <pre>ffmpeg -i source.mov -vf scale=1080:-2 -an -c:v libx264 -crf 20 source-1080.mp4</pre>
+  <p>Measure it: render the same three seconds twice, once with the original file and once with the scaled one. If the difference is under 10%, this is not your problem and you should stop optimising here.</p>
+
+  <h2>2. One browser, many tabs</h2>
+  <p>Each concurrency slot is a page in a headless browser. Too few slots and the CPU idles; too many and the machine swaps, which is worse than idle. On a laptop, start at half the physical cores. On a CI box with two cores, concurrency 2 beats 4 every time.</p>
+  <pre>npx remotion render Video out.mp4 --concurrency=4</pre>
+  <p>The tell for too much concurrency: per-frame time gets <em>worse</em> as the render proceeds, and system memory climbs to the ceiling. Drop it by two and compare.</p>
+
+  <h2>3. Something is leaking between frames</h2>
+  <p>A component that calls <code>delayRender()</code> without <code>continueRender()</code>, or a <code>useEffect</code> that opens a connection per frame, will degrade a render from ten minutes to an hour. The signature is a render that starts fast and decays roughly linearly.</p>
+  <p>Two habits prevent it: create the delay handle once in state rather than in the component body, and never call <code>delayRender()</code> inside an event that fires per frame. If a render is already slow, comment out every <code>delayRender</code> call and see whether the decay disappears.</p>
+
+  <h2>4. Fonts and images are fetched per frame</h2>
+  <p>A font loaded from the network on every frame is a request per frame. Use <code>@remotion/google-fonts</code> with <code>waitUntilDone()</code>, or bundle the file into <code>public/</code> and reference it with <code>staticFile()</code>. The same applies to images: a remote URL is a network fetch inside the render loop.</p>
+  <p>Measure it by rendering with the network disconnected. If it gets faster, a remote asset is in the hot path.</p>
+
+  <h2>5. You are rendering what you could composite</h2>
+  <p>The slowest renders are usually the least necessary. A 40-second talking-head video with captions does not need Remotion at all: use Remotion for the ten seconds of motion graphics and join the pieces with ffmpeg. Conversely, a 3-second ident does not need a Lambda farm.</p>
+  <p>Split the film into "motion" and "footage" at the storyboard stage. That single decision routinely halves render time, and it costs nothing.</p>
+
+  <h2>The order to try them</h2>
+  <ol>
+    <li>Scale and strip the source media (10 minutes, biggest single win).</li>
+    <li>Halve the concurrency (2 minutes).</li>
+    <li>Remove network assets from the frame (20 minutes).</li>
+    <li>Audit <code>delayRender</code> usage (30 minutes).</li>
+    <li>Split motion from footage (a storyboard decision).</li>
+  </ol>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Your 20-second render takes 40 minutes. It's not Remotion."</p>
+    <ol>
+      <li>Show the timer on a slow render, then the same frames with half the concurrency.</li>
+      <li>Show a 4K source being decoded into a 1080p frame.</li>
+      <li>Cut to the fixed render finishing in a fraction of the time.</li>
+    </ol>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> ships a render scaffold with cumulative frame maths and a checker that fails on drift, plus a motion review that measures the output rather than describing it.</p>
+    <a class="btn" href="../index.html#price">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

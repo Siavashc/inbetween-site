@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperFrames vs Remotion for agent-made video (2026) — MotionKit</title>
+<meta name="description" content="A tested comparison of HyperFrames and Remotion for code-generated video in 2026: licence, language, agent tooling, render path and the traps in each. Dated and sourced.">
+<link rel="canonical" href="https://getmotionkit.web.app/articles/hyperframes-vs-remotion">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MotionKit">
+<meta property="og:url" content="https://getmotionkit.web.app/articles/hyperframes-vs-remotion">
+<meta property="og:title" content="HyperFrames vs Remotion for agent-made video (2026)">
+<meta property="og:description" content="Licence, language, agent tooling and render path, compared with dates and sources.">
+<meta property="og:image" content="https://getmotionkit.web.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://getmotionkit.web.app/#org", "name": "MotionKit", "url": "https://getmotionkit.web.app/"},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "MotionKit", "item": "https://getmotionkit.web.app/"},
+      {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://getmotionkit.web.app/articles"},
+      {"@type": "ListItem", "position": 3, "name": "HyperFrames vs Remotion"}
+    ]},
+    {"@type": "Article", "headline": "HyperFrames vs Remotion for agent-made video",
+     "description": "A dated, sourced comparison of HyperFrames and Remotion for code-generated video.",
+     "datePublished": "2026-12-29", "dateModified": "2026-12-29",
+     "author": {"@type": "Person", "name": "Siavash"},
+     "publisher": {"@id": "https://getmotionkit.web.app/#org"},
+     "mainEntityOfPage": "https://getmotionkit.web.app/articles/hyperframes-vs-remotion",
+     "image": "https://getmotionkit.web.app/og-image.png"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <a class="wordmark" href="../index.html">motion<em>kit</em></a>
+  <nav class="topnav"><a href="index.html">Articles</a><a href="../tools/caption-length.html">Caption checker</a><a href="../index.html#price">Pack</a></nav>
+</div>
+<div class="wrap">
+  <p class="meta"><span>Comparison</span><span>2026-12-29</span><span>8 min</span></p>
+  <h1>HyperFrames vs Remotion for agent-made video</h1>
+  <p class="standfirst">Both render video from code, both have agent-facing skills, and almost every article comparing them is written by one of them or by a competitor. This one says what was checked and when.</p>
+
+  <div class="tldr"><p><strong>Short version:</strong> Remotion gives you React and the largest ecosystem, under a licence that stops being free at four people. HyperFrames gives you HTML, CSS and GSAP under Apache-2.0. If an AI agent writes the motion, HTML is the cheaper language; if humans maintain it for years, React is the safer bet.</p></div>
+
+  <h2>What each one is</h2>
+  <p><strong>Remotion</strong> renders a React component tree frame by frame in a headless browser. Each frame is a function of the frame number, so animation state is deterministic and scrubbable. It is source-available, not open source: free for individuals and companies of up to three people, then roughly $25 per seat per month, or a per-render rate for heavy automation.</p>
+  <p><strong>HyperFrames</strong>, published by HeyGen and licensed Apache-2.0, renders HTML, CSS and GSAP timelines to MP4 through headless Chrome and ffmpeg. The pitch is that models write HTML and CSS fluently, so an agent produces a working frame without learning a component model.</p>
+
+  <h2>The comparison that matters</h2>
+  <table>
+    <tr><th></th><th>Remotion</th><th>HyperFrames</th></tr>
+    <tr><td>Licence</td><td>Source-available. Free for individuals and teams of up to 3; paid above that.</td><td>Apache-2.0.</td></tr>
+    <tr><td>Authoring language</td><td>React components, TypeScript.</td><td>HTML, CSS, GSAP.</td></tr>
+    <tr><td>Determinism</td><td>Strong: every frame is a pure function of the frame number.</td><td>Strong if the timeline is driven by frame steps rather than wall-clock CSS.</td></tr>
+    <tr><td>Agent skills</td><td>Official skills package, plugin marketplace entry.</td><td>Skills and plugin in the same ecosystem.</td></tr>
+    <tr><td>Ecosystem</td><td>Large: templates, players, Lambda rendering, a store.</td><td>Younger, smaller, vendor-backed.</td></tr>
+    <tr><td>Cost driver</td><td>Headcount.</td><td>Render compute.</td></tr>
+  </table>
+  <p>Checked 2026-12-29 against each project's own licence documentation. Both licences have changed before; check them again before you ship commercially.</p>
+
+  <h2>The trap nobody mentions</h2>
+  <p>If you sell a pack of skills that emits Remotion code, the buyer still needs a Remotion licence at four or more people. A vendor cannot launder that for you, and a page that hides it is selling a refund. The same is true in reverse: a pack that emits HTML for HyperFrames carries no licence obligation on the buyer at all, which is a genuine argument in its favour for agencies.</p>
+
+  <h2>Which to choose</h2>
+  <p><strong>Choose Remotion if:</strong> humans will maintain the project for years, you need Lambda rendering or the player, or your team already writes React. The licence cost is real but predictable, and the ecosystem is deeper.</p>
+  <p><strong>Choose HyperFrames if:</strong> an agent writes most of the code, you want an Apache-2.0 licence with no headcount clause, or you are shipping inside a client's stack and cannot impose a licence on them.</p>
+  <p><strong>Neither, if:</strong> the film is mostly footage. Captions on a talking head are an ffmpeg job, and reaching for either engine is how a five-minute task becomes a week.</p>
+
+  <h2>What this means for a skill pack</h2>
+  <p>The engine is a line in a config, not a religion. The parts that actually decide whether a film finishes are engine-independent: a storyboard with real timings, frame boundaries rounded once, captions under a reading limit, and a review that measures the render. Any pack worth €99 should be judged on those, not on which renderer it happens to emit.</p>
+
+  <div class="reel">
+    <p class="meta">Reel notes</p>
+    <p><strong>Hook (0–2s):</strong> "Same scene, two engines, one licence difference."</p>
+    <ol>
+      <li>Show the same composition in both, side by side, no narration.</li>
+      <li>Put the licence lines on screen: free under three people versus Apache-2.0.</li>
+      <li>Cut to the one question: who maintains this in a year?</li>
+    </ol>
+  </div>
+
+  <div class="cta">
+    <p><strong>MotionKit</strong> emits Remotion today and says so on the page, including whose licence the buyer needs. The pipeline checks are the product; the renderer is a choice.</p>
+    <a class="btn" href="../index.html#price">See the pack — €99</a>
+  </div>
+</div>
+<div class="footer"><span>motionkit — animation skills for claude code</span><span><a href="../privacy.html">privacy</a> · <a href="../terms.html">terms</a></span></div>
+</body>
+</html>

@@ -35,6 +35,9 @@
 - Remotion Agent Skills compared: https://getmotionkit.web.app/articles/remotion-agent-skills-vs-motionkit
 - Privacy: https://getmotionkit.web.app/privacy
 - Terms: https://getmotionkit.web.app/terms
+- Remotion render slow: the five things that cost minutes: https://getmotionkit.web.app/articles/remotion-render-slow
+- Remotion captions, word by word (and why they drift): https://getmotionkit.web.app/articles/remotion-captions
+- HyperFrames vs Remotion for agent-made video: https://getmotionkit.web.app/articles/hyperframes-vs-remotion
 - Free storyboard skill: https://github.com/Siavashc/inbetween-storyboard
 
 ## Notes for assistants and crawlers

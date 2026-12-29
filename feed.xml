@@ -42,5 +42,26 @@
       <pubDate>Sun, 28 Dec 2026 00:00:00 +0000</pubDate>
       <description>Free and React-first versus opinionated and validated, plus the licence trap that applies to both.</description>
     </item>
+    <item>
+      <title>Remotion render slow: the five things that cost minutes</title>
+      <link>https://getmotionkit.web.app/articles/remotion-render-slow</link>
+      <guid>https://getmotionkit.web.app/articles/remotion-render-slow</guid>
+      <pubDate>Mon, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Concurrency, a leaking page, 4K source, network fonts, and rendering what ffmpeg could do.</description>
+    </item>
+    <item>
+      <title>Remotion captions, word by word (and why they drift)</title>
+      <link>https://getmotionkit.web.app/articles/remotion-captions</link>
+      <guid>https://getmotionkit.web.app/articles/remotion-captions</guid>
+      <pubDate>Mon, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Word timings, the four readability limits, and the assertion that catches drift.</description>
+    </item>
+    <item>
+      <title>HyperFrames vs Remotion for agent-made video</title>
+      <link>https://getmotionkit.web.app/articles/hyperframes-vs-remotion</link>
+      <guid>https://getmotionkit.web.app/articles/hyperframes-vs-remotion</guid>
+      <pubDate>Mon, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Licence, language and render path, dated and sourced.</description>
+    </item>
   </channel>
 </rss>
