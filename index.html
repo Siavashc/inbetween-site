@@ -1116,6 +1116,38 @@ footer a:hover { color: var(--accent); }
   .write p { margin: 0; color: var(--ink-3); font-size: .95rem; }
   @media (max-width: 720px) { .writes { grid-template-columns: 1fr; } }
 
+
+  /* refinement pass — liquid-glass surfaces, open-ui interaction states */
+  :root {
+    --ease-out: cubic-bezier(.32,.72,0,1);
+    --ease-in: cubic-bezier(.4,0,1,1);
+    --glass: rgba(240,243,241,.72);
+    --hair: rgba(13,19,16,.09);
+  }
+  .navbar {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: .8px solid var(--hair);
+  }
+  .btn {
+    transition: transform .18s var(--ease-out), background-color .18s var(--ease-out), color .18s var(--ease-out), border-color .18s var(--ease-out);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(.985); transition-duration: .08s; }
+  .led, .write, .tier, .row {
+    transition: background-color .16s var(--ease-out), border-color .16s var(--ease-out);
+  }
+  .write { border-width: .8px; }
+  .write:hover { transform: translateY(-1px); transition: transform .18s var(--ease-out), border-color .16s var(--ease-out); }
+  .tier, .tree, .player, .term-bar, .promise, .maker, .faq details {
+    border-width: .8px;
+    border-color: var(--hair);
+  }
+  .opener-note, .hero-note { letter-spacing: .01em; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, .write:hover, .btn:active { transform: none; }
+  }
 </style>
 </head>
 <body>

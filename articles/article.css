@@ -161,3 +161,19 @@ th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-tran
   .topbar { padding: 14px 18px; }
   .topnav { gap: 12px; font-size: 11px; }
 }
+
+/* refinement pass — hairline surfaces and open-ui interaction states */
+:root { --ease-out: cubic-bezier(.32,.72,0,1); --hair: rgba(13,19,16,.09); }
+.topbar {
+  background: rgba(240,243,241,.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: .8px solid var(--hair);
+  position: sticky; top: 0; z-index: 20;
+}
+.card, .reel, .tldr { border-width: .8px; border-color: var(--hair); }
+.btn, .card { transition: transform .18s var(--ease-out), border-color .16s var(--ease-out), background-color .16s var(--ease-out); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.985); }
+.card:hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .btn:hover, .btn:active, .card:hover { transform: none; } }
