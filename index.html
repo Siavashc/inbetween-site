@@ -1268,6 +1268,27 @@ footer a:hover { color: var(--accent); }
   .stats b { display: block; font-family: var(--f-display, Georgia, serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -.03em; color: var(--accent); line-height: 1; }
   .stats span { display: block; margin-top: 6px; font-family: var(--f-mono, monospace); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
   @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } .pal-note { margin-left: 0; } }
+
+  /* contrast toggle — Neon-style two-state comparison */
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border: .8px solid var(--rule-strong); border-radius: 999px; background: var(--paper-2); margin-bottom: 18px; }
+  .seg-btn {
+    border: 0; background: transparent; cursor: pointer; border-radius: 999px;
+    padding: 8px 16px; font: 600 13px/1 var(--f-sans, Segoe UI, sans-serif); color: var(--ink-2);
+    transition: background-color .18s var(--ease-out, ease), color .18s var(--ease-out, ease);
+  }
+  .seg-btn[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .diff { border: .8px solid var(--rule-strong); background: #0B1512; border-radius: 10px; overflow: hidden; }
+  .diff-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: .8px solid rgba(180,210,195,.16); }
+  .diff-head .mono { color: rgba(180,210,195,.75); }
+  .diff-badge { font-family: var(--f-mono, monospace); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #5FBF95; }
+  .diff[data-state="off"] .diff-badge { color: #E0766A; }
+  .diff-body { margin: 0; padding: 16px; font-family: var(--f-mono, monospace); font-size: 13px; line-height: 1.7; color: #E6EDE8; white-space: pre-wrap; }
+  .diff[data-state="off"] .diff-body { color: #F2B7AE; }
+  .checks { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: var(--rule); border: .8px solid var(--rule); margin-top: 22px; }
+  .checks div { background: var(--paper); padding: 16px; }
+  .checks b { display: block; font-family: var(--f-display, Georgia, serif); font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); line-height: 1; }
+  .checks span { display: block; margin-top: 6px; font-family: var(--f-mono, monospace); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  @media (max-width: 640px) { .checks { grid-template-columns: repeat(2, 1fr); } }
 </style>
 <script defer src="js/glass.js"></script>
 </head>
@@ -1354,6 +1375,7 @@ footer a:hover { color: var(--accent); }
   </div>
 </section>
 
+
 <div class="wrap">
 
   <section class="blk" id="problem">
@@ -1417,9 +1439,40 @@ footer a:hover { color: var(--accent); }
     </p>
   </section>
 
+<section class="blk" id="diff">
+  <div class="blk-head">
+    <p class="mono">03 / the difference</p>
+    <div>
+      <h2>Same board. Two outcomes.</h2>
+      <p class="stand">The validator runs before anything renders. Flip between the two states and look at what actually changes.</p>
+    </div>
+  </div>
+
+  <div class="seg" role="tablist" aria-label="Board state">
+    <button class="seg-btn" role="tab" aria-selected="false" data-state="off">Without the checks</button>
+    <button class="seg-btn" role="tab" aria-selected="true" data-state="on">With the checks</button>
+  </div>
+
+  <div class="diff" data-state="on">
+    <div class="diff-head">
+      <span class="mono" id="diffTitle">storyboard.json · validated</span>
+      <span class="diff-badge" id="diffBadge">8 frames of work saved</span>
+    </div>
+    <pre class="diff-body" id="diffBody">Inbetween — 20 second promo — 9:16, 20.0s, 8 shots, 5 captioned, 25 words of VO
+OK</pre>
+  </div>
+
+  <div class="checks">
+    <div><b>2.0s</b><span>hook limit</span></div>
+    <div><b>42</b><span>chars per line</span></div>
+    <div><b>3.2</b><span>words per second</span></div>
+    <div><b>17</b><span>chars per second</span></div>
+  </div>
+</section>
+
   <section class="blk" id="ledger">
     <div class="blk-head">
-      <p class="mono">03 / the ten</p>
+      <p class="mono">04 / the ten</p>
       <div>
         <h2>Build the pack you actually need.</h2>
         <p class="stand">Tick the skills you want. Each is €39 on its own; the whole set is €99, and the set includes skills you will not know you need until you do.</p>
@@ -1448,7 +1501,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="demos">
     <div class="blk-head">
-      <p class="mono">04 / what ships</p>
+      <p class="mono">05 / what ships</p>
       <div>
         <h2>Exactly what arrives in the download.</h2>
         <p class="stand">Ten skill folders, one finished 20-second demo with source, one config file. No installer, no account, no dependencies beyond Node.</p>
@@ -1504,7 +1557,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="fit">
     <div class="blk-head">
-      <p class="mono">05 / fit</p>
+      <p class="mono">06 / fit</p>
       <div><h2>Who should not buy this.</h2></div>
     </div>
 
@@ -1532,7 +1585,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="price">
     <div class="blk-head">
-      <p class="mono">06 / price</p>
+      <p class="mono">07 / price</p>
       <div>
         <h2>One payment. No seats to count.</h2>
         <p class="stand">Founding price holds for the first 25 buyers. After that the suite is €149 and stays there.</p>
@@ -1575,7 +1628,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="maker">
     <div class="blk-head">
-      <p class="mono">07 / who</p>
+      <p class="mono">08 / who</p>
       <div><h2>One person, with a name and a city.</h2></div>
     </div>
 
@@ -1602,7 +1655,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="faq">
     <div class="blk-head">
-      <p class="mono">08 / objections</p>
+      <p class="mono">09 / objections</p>
       <div><h2>The awkward questions.</h2></div>
     </div>
 
@@ -1650,7 +1703,7 @@ footer a:hover { color: var(--accent); }
 
 <section class="blk" id="writing">
     <div class="blk-head">
-      <p class="mono">09 / writing</p>
+      <p class="mono">10 / writing</p>
       <div>
         <h2>The numbers, written down.</h2>
         <p class="stand">Four notes on timing, captions, frame counts and review. Each one ends with reel notes: a hook and three beats.</p>
@@ -1669,7 +1722,7 @@ footer a:hover { color: var(--accent); }
 
   <section class="blk" id="licence">
     <div class="blk-head">
-      <p class="mono">10 / the fine print</p>
+      <p class="mono">11 / the fine print</p>
       <div>
         <h2>What you need, and what you still have to licence.</h2>
         <p class="stand">Two facts worth stating before you buy. They are here instead.</p>
@@ -2492,6 +2545,40 @@ footer a:hover { color: var(--accent); }
     }
   });
   filter();
+})();
+</script>
+
+<script>
+(function () {
+  var STATES = {
+    on: {
+      title: 'storyboard.json · validated',
+      badge: '8 frames of work saved',
+      body: 'Inbetween — 20 second promo — 9:16, 20.0s, 8 shots, 5 captioned, 25 words of VO\nOK'
+    },
+    off: {
+      title: 'storyboard.json · rejected before render',
+      badge: '2 errors, found in 40ms',
+      body: 'ERROR shot 1 ends at 2.6s; the hook must land by 2.0s\nERROR shot 4: 11 words in 3.00s exceeds 3.2 words/s (9.6 words)\nINVALID — 2 error(s)'
+    }
+  };
+  var btns = [].slice.call(document.querySelectorAll('.seg-btn'));
+  var diff = document.querySelector('.diff');
+  if (!btns.length || !diff) return;
+  var title = document.getElementById('diffTitle');
+  var badge = document.getElementById('diffBadge');
+  var body = document.getElementById('diffBody');
+
+  function set(state) {
+    btns.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.state === state)); });
+    diff.dataset.state = state;
+    title.textContent = STATES[state].title;
+    badge.textContent = STATES[state].badge;
+    body.textContent = STATES[state].body;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { set(b.dataset.state); });
+  });
 })();
 </script>
 </body>
